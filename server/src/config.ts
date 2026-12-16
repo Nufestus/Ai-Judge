@@ -27,8 +27,10 @@ export const config = {
     gemini: {
         apiKey: process.env.GEMINI_API_KEY?.trim() ?? "",
         candidateModel: process.env.CANDIDATE_MODEL?.trim() || "gemini-3.5-flash-lite",
+        judgeModel: process.env.JUDGE_MODEL || "gemini-3.1-flash-lite",
         temperature: 1,
         maxOutputTokens: 2048,
         timeoutMs: 30_000,
+        judgeTimeoutMs: 125_000,
     },
 };

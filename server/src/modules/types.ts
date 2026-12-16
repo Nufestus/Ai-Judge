@@ -27,6 +27,7 @@ export const judgeResultSchema = z.object({
     verdict: requiredText,
     winner: z.enum(["a", "b", "tie"]),
     presented_first: z.enum(["candidate_a", "candidate_b"]),
+    winner_rechecked: z.literal(true).optional(),
 });
 
 export type CreateRunInput = z.infer<typeof createRunSchema>["body"];
@@ -83,6 +84,7 @@ export interface Run extends CreateRunInput {
         verdict: string | null;
         winner: JudgeResult["winner"] | null;
         error: RunErrorDetails | null;
+        winner_rechecked: boolean;
     };
     reliability: {
         technique: "randomized_judge_order";
@@ -91,8 +93,10 @@ export interface Run extends CreateRunInput {
     };
     metadata: {
         candidate_model: string | null;
+        judge_model: string | null;
         temperature: number;
         max_output_tokens: number;
         timeout_ms: number;
+        judge_timeout_ms: number;
     };
 }

@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { config } from "../config.js";
 import { createCandidateRunner } from "../geminiClient.js";
+import { judgeOutputs } from "../judgeAdapter.js";
 import { describeError, RunError } from "./errors.js";
 import { judgeResultSchema } from "./types.js";
 import type { CandidateState, CreateRunInput, Judge, JudgeResult, Run, RunCandidate } from "./types.js";
@@ -9,9 +10,11 @@ interface ServiceOptions {
     runCandidate: RunCandidate;
     judge?: Judge;
     candidateModel: string | null;
+    judgeModel?: string;
     temperature?: number;
     maxOutputTokens?: number;
     timeoutMs?: number;
+    judgeTimeoutMs?: number;
 }
 
 export interface RunService {
@@ -45,6 +48,7 @@ function createRunState(data: CreateRunInput, options: ServiceOptions): Run {
             verdict: null,
             winner: null,
             error: null,
+            winner_rechecked: false,
         },
         reliability: {
             technique: "randomized_judge_order",
@@ -53,9 +57,11 @@ function createRunState(data: CreateRunInput, options: ServiceOptions): Run {
         },
         metadata: {
             candidate_model: options.candidateModel,
+            judge_model: options.judgeModel ?? null,
             temperature: options.temperature ?? 1,
             max_output_tokens: options.maxOutputTokens ?? 2048,
             timeout_ms: options.timeoutMs ?? 30_000,
+            judge_timeout_ms: options.judgeTimeoutMs ?? options.timeoutMs ?? 125_000,
         },
     };
 }
@@ -144,7 +150,7 @@ async function runJudge(run: Run, outputA: string, outputB: string, options: Ser
         // The Judge only receives the task and raw outputs, never the prompts.
         const result = await withTimeout(
             () => judge(run.task, outputA, outputB),
-            options.timeoutMs ?? 30_000,
+            options.judgeTimeoutMs ?? options.timeoutMs ?? 125_000,
         );
         const data = validateJudgeResult(result);
 
@@ -152,6 +158,7 @@ async function runJudge(run: Run, outputA: string, outputB: string, options: Ser
         run.judge.verdict = data.verdict;
         run.judge.winner = data.winner;
         run.judge.status = "done";
+        run.judge.winner_rechecked = data.winner_rechecked ?? false;
         run.reliability.enabled = true;
         run.reliability.presented_first = data.presented_first;
         run.status = "completed";
@@ -233,9 +240,11 @@ export function createRunService(options: ServiceOptions): RunService {
 
 export const runService = createRunService({
     runCandidate: createCandidateRunner(config.gemini),
+    judge: judgeOutputs,
     candidateModel: config.gemini.candidateModel,
+    judgeModel: config.gemini.judgeModel,
     temperature: config.gemini.temperature,
     maxOutputTokens: config.gemini.maxOutputTokens,
     timeoutMs: config.gemini.timeoutMs,
-    // Connect aboukhmi's Judge here when it is ready: judge: judge,
+    judgeTimeoutMs: config.gemini.judgeTimeoutMs,
 });
