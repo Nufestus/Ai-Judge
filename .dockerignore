@@ -1,0 +1,9 @@
+**
+!web/app/**
+!web/src/**
+!web/package*.json
+!web/next.config.ts
+!web/tsconfig.json
+!server/package*.json
+!server/src/contracts.ts
+!server/src/modules/types.ts

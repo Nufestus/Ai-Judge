@@ -21,3 +21,12 @@ services:
       start_period: 10s
       retries: 3
     stop_grace_period: 12s
+
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:${WEB_PORT:-3001}:3000"

@@ -15,9 +15,21 @@ Enter a task and two prompts to compare the answers side by side. Each scorecard
 
 ## Instructions
 
-Use Node.js 22 or newer and npm. `.nvmrc` selects Node.js 22 when using nvm.
+### Run with Docker Compose
 
-From the repository root:
+With Docker Compose and Make installed, run this from the repository root.
+
+```sh
+make
+```
+
+Open [127.0.0.1:3001](http://127.0.0.1:3001). Use `make down` to stop and remove both containers.
+
+For live battles, copy `.env.example` to `server/.env` if missing and set `GEMINI_API_KEY` before starting. The preview works without a key. The API listens on port 4000. To change host ports, use `WEB_PORT=3002 API_PORT=4100 make`.
+
+### Run without Docker
+
+Use Node.js 22 or newer and npm. Start the API from the repository root.
 
 ```sh
 cd server
@@ -37,7 +49,9 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Enter the task and both prompts, then click **Run Battle**. Each answer appears when it finishes, followed by the Judge’s scorecard.
+### Using the app
+
+Enter the task and both prompts, then click **Run Battle**. Each answer appears when it finishes, followed by the Judge’s scorecard.
 
 - **Raw** switches an answer between the formatted view and the exact model response. The Judge and JSON download always use the original text.
 - **History** lists recent runs in the current tab.
@@ -56,7 +70,7 @@ Expected response:
 {"status":"ok","service":"promptrial-api"}
 ```
 
-Check types, compile, and start the compiled server:
+To check types, compile, and start the compiled server, run these commands in `server/`.
 
 ```sh
 npm run typecheck
@@ -140,20 +154,6 @@ curl http://127.0.0.1:4000/api/runs/REPLACE_WITH_RUN_ID
 Outputs, errors, scores, verdict, and winner are `null` until available. An error has `{ "code": "...", "message": "..." }`. Each candidate updates independently. One failed candidate produces a `partial` run and skips judging; two failed candidates produce a `failed` run. Judge errors preserve both successful outputs and produce a `partial` run. A complete, validated Judge scorecard produces `completed`.
 
 Storage is an in-memory Map in one Express process. All runs disappear when the server restarts, including development watcher restarts. Polling old IDs then returns 404. Saved sample files remain on disk. This version does not persist active runs or share them between processes.
-
-### Docker
-
-From the repository root:
-
-```sh
-docker compose up --build
-```
-
-Compose reads `server/.env` when present and exposes the API at `http://127.0.0.1:4000`. Inside the container it listens on `0.0.0.0:4000`. Set `API_PORT` to change only the host port, for example `API_PORT=4100 docker compose up --build`. The image runs as the Node user, contains compiled code and production dependencies, and excludes environment files from the build context.
-
-Stop this project's containers with `docker compose down`. Restarting the container clears in-memory runs. The container health check verifies HTTP responsiveness; it does not verify Gemini credentials or Judge availability.
-
-Compose starts the API. Start the frontend separately from `web/` using the commands above.
 
 ### Backend structure and Judge integration
 
