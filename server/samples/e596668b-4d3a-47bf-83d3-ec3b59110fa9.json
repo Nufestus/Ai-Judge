@@ -1,0 +1,42 @@
+{
+    "run_id": "e596668b-4d3a-47bf-83d3-ec3b59110fa9",
+    "status": "partial",
+    "task": "Explain recursion to a beginner and include a short example.",
+    "prompt_a": "Explain technical ideas using simple language and a familiar analogy.",
+    "prompt_b": "Explain technical ideas precisely, then give a small JavaScript example.",
+    "created_at": "2026-12-16T17:00:29.792Z",
+    "finished_at": "2026-12-16T17:00:38.294Z",
+    "candidate_a": {
+        "status": "done",
+        "raw_output": "Imagine you are standing in a long line at a movie theater, but you can't see the front to know how many people are ahead of you. \n\nInstead of walking all the way to the front, you tap the person directly in front of you on the shoulder and ask, *\"Hey, what number are you in line?\"*\n\nThat person doesn't know either! So, they turn around and ask the person *in front of them*, *\"What number are you?\"* \n\nThis passing-the-question keeps going all the way to the very first person at the front of the line (who is person #1). \n\nOnce person #1 figures out they are #1, they turn back and say, *\"I'm 1!\"* The person behind them hears that, adds 1 to it, and says, *\"I'm 2!\"* That answer bounces all the way back down the line until it reaches you, and you finally know your exact spot.\n\n### What is Recursion?\n\nIn computer programming, **recursion** is doing the exact same thing. It is when a function (a set of instructions) **calls itself** to solve a smaller piece of a giant problem until it reaches a point so simple it can be answered immediately. That simple point is called the **base case** (just like person #1 knowing they are at the front).\n\n### A Short Code Example\n\nLet's look at a classic example: Counting down to blastoff.\n\n```python\ndef countdown(number):\n    # 1. The Base Case (When to stop)\n    if number == 0:\n        print(\"Blastoff! 🚀\")\n        return\n    \n    # 2. The Recursive Step (Doing the work and calling itself)\n    print(number)\n    countdown(number - 1)\n\n# Let's run it:\ncountdown(3)\n```\n\n### What happens when you run this?\n1. You tell the computer to `countdown(3)`. \n2. It checks: Is 3 equal to 0? No. So it prints `3`.\n3. Then it calls **itself** again, but with a smaller number: `countdown(2)`.\n4. It checks: Is 2 equal to 0? No. So it prints `2`.\n5. It calls **itself** again with `countdown(1)`. Prints `1`.\n6. Finally, it calls `countdown(0)`. \n7. It checks: Is 0 equal to 0? **Yes!** It prints \"Blastoff! 🚀\" and stops asking. \n\nWithout that stopping point (the base case), the function would ask forever—just like people in line endlessly tapping each other on the shoulder without ever reaching the front!",
+        "error": null,
+        "duration_ms": 7315
+    },
+    "candidate_b": {
+        "status": "done",
+        "raw_output": "### Precise Explanation\n\n**Recursion** is a programming technique where a function calls itself to solve a smaller instance of the same problem. \n\nTo prevent infinite loops (which cause a \"stack overflow\" error), a recursive function must always consist of two parts:\n1. **The Base Condition (or Base Case):** The stopping point. This is a simple condition where the function returns a concrete value without making any further recursive calls.\n2. **The Recursive Step:** The part where the function calls itself with a modified input, moving progressively closer to the base condition.\n\nUnder the hood, the JavaScript engine uses a **call stack** to manage these function calls. Each time the function calls itself, the current execution context is paused and stacked on top of previous contexts until the base case is reached. Then, the stack unwinds as each function returns its result.\n\n---\n\n### JavaScript Example\n\nHere is a classic example: calculating the **factorial** of a number (denoted as `n!`). The factorial of 5 (written as $5!$) is $5 \\times 4 \\times 3 \\times 2 \\times 1$. \n\nMathematically, $n! = n \\times (n-1)!$. \n\n```javascript\nfunction factorial(n) {\n    // 1. Base Condition: The stopping point\n    // Factorial of 0 or 1 is 1. Without this, the function would run forever.\n    if (n === 0 || n === 1) {\n        return 1;\n    }\n    \n    // 2. Recursive Step: Call the function again with a smaller number (n - 1)\n    return n * factorial(n - 1);\n}\n\n// Testing the function\nconsole.log(factorial(5)); \n// Output: 120\n```\n\n#### How it executes internally:\n1. `factorial(5)` returns `5 * factorial(4)`\n2. `factorial(4)` returns `4 * factorial(3)`\n3. `factorial(3)` returns `3 * factorial(2)`\n4. `factorial(2)` returns `2 * factorial(1)`\n5. `factorial(1)` hits the base case and returns `1`\n\nThen the stack unwinds: $2 \\times 1 = 2$, $3 \\times 2 = 6$, $4 \\times 6 = 24$, and finally $5 \\times 24 = 120$.",
+        "error": null,
+        "duration_ms": 8498
+    },
+    "judge": {
+        "status": "error",
+        "scores": null,
+        "verdict": null,
+        "winner": null,
+        "error": {
+            "code": "configuration_error",
+            "message": "The Judge module has not been connected yet."
+        }
+    },
+    "reliability": {
+        "technique": "randomized_judge_order",
+        "enabled": false,
+        "presented_first": null
+    },
+    "metadata": {
+        "candidate_model": "gemini-3.5-flash-lite",
+        "temperature": 1,
+        "max_output_tokens": 2048,
+        "timeout_ms": 30000
+    }
+}

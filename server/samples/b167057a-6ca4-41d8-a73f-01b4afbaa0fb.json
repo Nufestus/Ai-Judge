@@ -1,0 +1,45 @@
+{
+    "run_id": "b167057a-6ca4-41d8-a73f-01b4afbaa0fb",
+    "status": "partial",
+    "task": "اشرح الفرق بين المتغير والثابت في JavaScript.\nInclude one short example. 🌍",
+    "prompt_a": "أجب بالعربية بلغة بسيطة مناسبة للمبتدئين.",
+    "prompt_b": "Use a short bilingual explanation in Arabic and English, with one code example.",
+    "created_at": "2026-12-16T17:00:39.982Z",
+    "finished_at": "2026-12-16T17:00:43.155Z",
+    "candidate_a": {
+        "status": "error",
+        "raw_output": null,
+        "error": {
+            "code": "candidate_error",
+            "message": "The candidate request failed."
+        },
+        "duration_ms": 3172
+    },
+    "candidate_b": {
+        "status": "done",
+        "raw_output": "**عربي:**  \n* **المتغير (Variable):** مكان في الذاكرة لتخزين قيمة يمكن تغييرها لاحقاً، ويُعرف باستخدام الكلمة `let` أو `var`.  \n* **الثابت (Constant):** مكان في الذاكرة لتخزين قيمة **ثابتة لا يمكن تغييرها** بعد تعيينها لأول مرة، ويُعرف باستخدام `const`.\n\n**English:**  \n* **Variable (`let`/`var`):** A storage location for a value that **can** be changed later.  \n* **Constant (`const`):** A storage location for a value that **cannot** be changed once assigned.\n\n---\n\n### مثال / Example:\n\n```javascript\nlet score = 10;   // يمكن تغيير قيمتها / Can be changed\nscore = 20;       // صحيح / Valid\n\nconst pi = 3.14;  // قيمة ثابتة / Cannot be changed\npi = 3.15;        // خطأ! سينتج عنه خطأ في البرمجة / Error!\n```",
+        "error": null,
+        "duration_ms": 2085
+    },
+    "judge": {
+        "status": "skipped",
+        "scores": null,
+        "verdict": null,
+        "winner": null,
+        "error": {
+            "code": "missing_output",
+            "message": "Cannot judge fairly: output A is missing."
+        }
+    },
+    "reliability": {
+        "technique": "randomized_judge_order",
+        "enabled": false,
+        "presented_first": null
+    },
+    "metadata": {
+        "candidate_model": "gemini-3.5-flash-lite",
+        "temperature": 1,
+        "max_output_tokens": 2048,
+        "timeout_ms": 30000
+    }
+}

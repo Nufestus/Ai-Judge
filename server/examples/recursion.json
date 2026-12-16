@@ -1,0 +1,5 @@
+{
+    "task": "Explain recursion to a beginner and include a short example.",
+    "prompt_a": "Explain technical ideas using simple language and a familiar analogy.",
+    "prompt_b": "Explain technical ideas precisely, then give a small JavaScript example."
+}

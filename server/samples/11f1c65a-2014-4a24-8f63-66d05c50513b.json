@@ -1,0 +1,42 @@
+{
+    "run_id": "11f1c65a-2014-4a24-8f63-66d05c50513b",
+    "status": "partial",
+    "task": "اشرح الفرق بين المتغير والثابت في JavaScript.\nInclude one short example. 🌍",
+    "prompt_a": "أجب بالعربية بلغة بسيطة مناسبة للمبتدئين.",
+    "prompt_b": "Use a short bilingual explanation in Arabic and English, with one code example.",
+    "created_at": "2026-12-16T17:03:42.542Z",
+    "finished_at": "2026-12-16T17:03:46.560Z",
+    "candidate_a": {
+        "status": "done",
+        "raw_output": "أهلاً بك! في لغة JavaScript، الفرق بين المتغير والثابت بسيط جداً:\n\n1. **المتغير (Variable):** هو مكان نخزن فيه معلومة، ويمكننا **تغيير** هذه المعلومة لاحقاً. نستخدم الكلمة `let` لتعريفه.\n2. **الثابت (Constant):** هو أيضاً مكان نخزن فيه معلومة، لكن **لا يمكننا تغييرها أبداً** بعد أن نضعها أول مرة. نستخدم الكلمة `const` لتعريفه.\n\n---\n\n### مثال بسيط:\n\n```javascript\nlet score = 10;   // هذا متغير\nscore = 20;       // مسموح: غيرنا القيمة إلى 20\n\nconst name = \"أحمد\"; // هذا ثابت\nname = \"محمد\";     // خطأ! لا يمكن تغيير الثابت\n```\n\n**باختصار:** استخدم `let` إذا كنت تتوقع أن القيمة ستتغير، واستخدم `const` إذا كانت القيمة ستظل ثابتة ولن تتغير. 🌍",
+        "error": null,
+        "duration_ms": 2587
+    },
+    "candidate_b": {
+        "status": "done",
+        "raw_output": "**Arabic:**\n*   **المتغير (Variable):** قيمة يمكن تغييرها بعد إعلانها، ونستخدم كلمة `let` لتعريفه.\n*   **الثابت (Constant):** قيمة ثابتة لا يمكن تغييرها أبداً بعد إعلانها، ونستخدم كلمة `const` لتعريفه.\n\n**English:**\n*   **Variable:** A value that can be changed after declaration; we use `let` to define it.\n*   **Constant:** A fixed value that cannot be changed once declared; we use `const` to define it.\n\n---\n\n**Example / مثال:**\n\n```javascript\nlet score = 10;   // Variable (can be changed)\nscore = 20;       // Valid\n\nconst PI = 3.14;  // Constant (cannot be changed)\n// PI = 3.15;   // Error! Throws a TypeError\n```",
+        "error": null,
+        "duration_ms": 4013
+    },
+    "judge": {
+        "status": "error",
+        "scores": null,
+        "verdict": null,
+        "winner": null,
+        "error": {
+            "code": "configuration_error",
+            "message": "The Judge module has not been connected yet."
+        }
+    },
+    "reliability": {
+        "technique": "randomized_judge_order",
+        "enabled": false,
+        "presented_first": null
+    },
+    "metadata": {
+        "candidate_model": "gemini-3.5-flash-lite",
+        "temperature": 1,
+        "max_output_tokens": 2048,
+        "timeout_ms": 30000
+    }
+}

@@ -1,0 +1,48 @@
+{
+    "run_id": "cea1e45d-a75e-4f4d-b236-de264bf8634e",
+    "status": "failed",
+    "task": "اشرح الفرق بين المتغير والثابت في JavaScript.\nInclude one short example. 🌍",
+    "prompt_a": "أجب بالعربية بلغة بسيطة مناسبة للمبتدئين.",
+    "prompt_b": "Use a short bilingual explanation in Arabic and English, with one code example.",
+    "created_at": "2026-12-16T17:01:27.433Z",
+    "finished_at": "2026-12-16T17:01:33.739Z",
+    "candidate_a": {
+        "status": "error",
+        "raw_output": null,
+        "error": {
+            "code": "candidate_error",
+            "message": "The candidate request failed."
+        },
+        "duration_ms": 6306
+    },
+    "candidate_b": {
+        "status": "error",
+        "raw_output": null,
+        "error": {
+            "code": "candidate_error",
+            "message": "The candidate request failed."
+        },
+        "duration_ms": 574
+    },
+    "judge": {
+        "status": "skipped",
+        "scores": null,
+        "verdict": null,
+        "winner": null,
+        "error": {
+            "code": "missing_output",
+            "message": "Cannot judge fairly: outputs A and B are missing."
+        }
+    },
+    "reliability": {
+        "technique": "randomized_judge_order",
+        "enabled": false,
+        "presented_first": null
+    },
+    "metadata": {
+        "candidate_model": "gemini-3.5-flash-lite",
+        "temperature": 1,
+        "max_output_tokens": 2048,
+        "timeout_ms": 30000
+    }
+}
