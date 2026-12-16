@@ -1,5 +1,4 @@
 import { GoogleGenAI } from "@google/genai";
-import type { GenerateContentParameters } from "@google/genai";
 import { RunError } from "./modules/errors.js";
 import type { RunCandidate } from "./modules/types.js";
 
@@ -11,17 +10,8 @@ interface CandidateSettings {
     timeoutMs: number;
 }
 
-export interface CandidateClient {
-    models: {
-        generateContent(request: GenerateContentParameters): Promise<{ text?: string }>;
-    };
-}
-
-export function createCandidateRunner(
-    settings: CandidateSettings,
-    suppliedClient?: CandidateClient,
-): RunCandidate {
-    let client = suppliedClient;
+export function createCandidateRunner(settings: CandidateSettings): RunCandidate {
+    let client: GoogleGenAI | undefined;
 
     async function runCandidate(systemPrompt: string, task: string, signal: AbortSignal) {
         if (!settings.apiKey || !settings.candidateModel) {

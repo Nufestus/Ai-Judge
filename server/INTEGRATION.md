@@ -16,7 +16,7 @@ Send a JSON object to `POST http://127.0.0.1:4000/api/runs`:
 
 A valid submission returns HTTP 202 with `{ "run_id": "<uuid>" }`. Poll `GET /api/runs/<uuid>` about once a second until `status` is `completed`, `partial`, or `failed`. Cancel the polling timer when starting another run or leaving the page. A 404 means the ID is unknown or the backend restarted.
 
-Render `candidate_a` and `candidate_b` independently. Each has a status, `raw_output`, `error`, and `duration_ms`. Preserve line breaks and Unicode when displaying outputs. Judge `scores`, `verdict`, and `winner` remain null until a valid result is available. The full synthetic response fixture is in [examples/run.partial.json](examples/run.partial.json).
+Render `candidate_a` and `candidate_b` independently. Each has a status, `raw_output`, `error`, and `duration_ms`. The page formats the answers for reading and keeps the original text available in each card's Raw view. Judge `scores`, `verdict`, and `winner` remain null until a valid result is available.
 
 The frontend proxies `/api` to `API_ORIGIN`, which defaults to `http://127.0.0.1:4000`. Set it before Next.js dev/build when using another API address. The default allowed origin for direct browser calls to Express is `http://localhost:3000`; change `CLIENT_ORIGIN` in `server/.env` when needed. The Gemini key stays on Express.
 
@@ -57,4 +57,4 @@ On success, the API is `completed`, `judge.status` is `done`, and reliability in
 
 Runs are stored in one process-local Map. Restarting Express clears them. Use one API process for the demo; multiple workers do not share run state.
 
-From `server/`, run `npm run typecheck`, `npm test`, and `npm run build`. The 34 tests include Anouar's Judge tests and integration tests for the actual Judge function, both response adapters, rechecks, and failure categories using fake provider responses. From `web/`, run `npm run typecheck` and `npm run build`. Real access is checked separately with your project key; record full runs using `npm run sample` as described in [examples/README.md](examples/README.md).
+Run `npm run typecheck` and `npm run build` in both `server/` and `web/`. To record a live run, use `npm run sample` as described in [examples/README.md](examples/README.md).

@@ -1,17 +1,10 @@
 import { setTimeout as delay } from "node:timers/promises";
 import { z } from "zod";
-import type { Failure } from "./contracts.js";
 
 export class RunError extends Error {
   constructor(readonly code: string, message: string) {
     super(message);
   }
-}
-
-export function publicError(error: unknown): Failure {
-  return error instanceof RunError
-    ? { code: error.code, message: error.message }
-    : { code: "internal_error", message: "This stage failed. Please try again." };
 }
 
 const responseBody = z.object({

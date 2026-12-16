@@ -15,27 +15,23 @@ const errorCodes: Record<string, ErrorCode> = {
     network: "network",
 };
 
-export function createJudgeAdapter(evaluate = judge): Judge {
-    return async function judgeOutputs(task, rawOutputA, rawOutputB) {
-        try {
-            const result = await evaluate(task, rawOutputA, rawOutputB);
+export const judgeOutputs: Judge = async (task, rawOutputA, rawOutputB) => {
+    try {
+        const result = await judge(task, rawOutputA, rawOutputB);
 
-            return {
-                scores: { a: result.a, b: result.b },
-                verdict: result.verdict,
-                winner: result.winner,
-                presented_first: result.presented_first === "a" ? "candidate_a" : "candidate_b",
-                winner_rechecked: result.winner_rechecked,
-            };
-        } catch (error) {
-            if (error instanceof JudgeError) {
-                const code = errorCodes[error.code] ?? "judge_error";
-                throw new RunError(code, error.message);
-            }
-
-            throw error;
+        return {
+            scores: { a: result.a, b: result.b },
+            verdict: result.verdict,
+            winner: result.winner,
+            presented_first: result.presented_first === "a" ? "candidate_a" : "candidate_b",
+            winner_rechecked: result.winner_rechecked,
+        };
+    } catch (error) {
+        if (error instanceof JudgeError) {
+            const code = errorCodes[error.code] ?? "judge_error";
+            throw new RunError(code, error.message);
         }
-    };
-}
 
-export const judgeOutputs = createJudgeAdapter();
+        throw error;
+    }
+};

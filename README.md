@@ -6,14 +6,12 @@
 
 PrompTrial compares two system prompts on the same task using two independent Gemini candidate calls and a separate Judge. The stack is TypeScript, Express, and Next.js.
 
-The backend, Anouar's Judge, and his frontend are integrated. Enter a task and two prompts, run the comparison, and watch candidate and Judge progress. The page shows both raw outputs, all six scores, a verdict, the winner or tie, and the randomized presentation order. API snapshots and real recorded runs are available in `server/samples/`.
+Enter a task and two prompts to compare the answers side by side. Each scorecard shows six scores, a verdict, a winner or tie, and the order in which the Judge saw the answers. See the [recorded runs](server/samples/README.md) for examples.
 
-Ownership:
+### Team responsibilities
 
 - **aammisse:** Express API, candidate calls, run state, orchestrator, and provider error handling in `server/`.
 - **aboukhmi (Anouar):** frontend design and Judge implementation, including score validation, randomized presentation order, reverse mapping, and winner rechecks.
-
-The integration preserves the Judge's scoring logic and the frontend design. Adapters connect their return shapes to the run API.
 
 ## Instructions
 
@@ -24,7 +22,8 @@ From the repository root:
 ```sh
 cd server
 npm ci
-test -f .env || cp ../.env.example .env
+cp -n ../.env.example .env
+# Add your Gemini API key to .env before starting the server.
 npm run dev
 ```
 
@@ -38,7 +37,12 @@ npm ci
 npm run dev
 ```
 
-Open `http://localhost:3000`. Enter Task, Prompt A, and Prompt B, then click **Run Battle**. Outputs appear as each candidate finishes; the scorecard appears after judging. The History button keeps recent runs in the current tab. **Save run JSON** downloads the displayed inputs, outputs, scorecard, and model metadata. Mock previews are explicitly labeled.
+Open [localhost:3000](http://localhost:3000). Enter the task and both prompts, then click **Run Battle**. Each answer appears when it finishes, followed by the Judge’s scorecard.
+
+- **Raw** switches an answer between the formatted view and the exact model response. The Judge and JSON download always use the original text.
+- **History** lists recent runs in the current tab.
+- **Save run JSON** downloads the inputs, outputs, scorecard, and model metadata.
+- **Load example → Preview a scorecard** shows a labeled demonstration without using your API key.
 
 Check the server in another terminal:
 
@@ -56,7 +60,6 @@ Check types, compile, and start the compiled server:
 
 ```sh
 npm run typecheck
-npm test
 npm run build
 npm start
 ```
@@ -92,7 +95,7 @@ npm run sample -- examples/recursion.json
 npm run sample -- examples/unicode.json
 ```
 
-`models` lists available text-generation model IDs. `check:gemini` makes one short candidate request. `sample` calls the running API and writes the returned snapshot to `server/samples/<run_id>.json`. Each run uses two candidate requests and a Judge request; the Judge can make an additional decision recheck. Failed runs are saved honestly. See [example inputs and fixture notes](server/examples/README.md).
+`models` lists available text-generation model IDs. `check:gemini` makes one short candidate request. `sample` calls the running API and writes the returned snapshot to `server/samples/<run_id>.json`. Each run uses two candidate requests and a Judge request; the Judge can make an additional decision recheck. Failed runs are saved honestly. See [example inputs](server/examples/README.md).
 
 Next.js forwards `/api/...` to Express through a rewrite. If Express runs at a different address, set `API_ORIGIN` in `web/.env.local` before starting development or building production. No Gemini key belongs in that file. `CLIENT_ORIGIN` controls direct browser requests to Express; the Next.js proxy uses the page's own origin.
 
@@ -175,11 +178,7 @@ The Judge randomizes presentation order and maps scores and winner back to the o
 
 Randomizing order reduces a fixed position advantage across runs at the cost of one Judge request. It cannot guarantee an unbiased individual verdict. The chosen order appears with the scorecard. `reliability.enabled` becomes true when a valid result is available; `presented_first` records the original candidate shown first. The Judge has a 60-second deadline per provider call; the orchestrator allows 125 seconds for judging, including a possible recheck. Candidates retain their separate 30-second deadline.
 
-The exact frontend and Judge boundaries are documented in [server/INTEGRATION.md](server/INTEGRATION.md). Automated tests use fake provider responses to check the full integration without spending credits, including both label mappings, ties, invalid responses, rechecks, and partial failures.
-
-### Verification
-
-Verified locally on 2026-12-16 with Node.js `22.22.1` and npm `9.2.0`: 34 backend and Judge tests, backend and frontend TypeScript checks, and production builds. The live Judge was verified using previously recorded genuine outputs. Browser checks with controlled responses verified progress, scorecard mapping, order display, download, partial failures, and mobile layout. Fresh browser submissions reached the real API but encountered Gemini 503 responses on candidate B, so a new complete live browser scorecard was not recorded. The earlier backend verification covered Docker/Compose health, HTTP validation, body limits, CORS, and genuine recursion and Unicode candidates. See the [recorded run index](server/samples/README.md) for exact snapshots and limits.
+See [backend integration](server/INTEGRATION.md) for the API and Judge contracts.
 
 ## Resources
 
@@ -188,6 +187,6 @@ Verified locally on 2026-12-16 with Node.js `22.22.1` and npm `9.2.0`: 34 backen
 - [Gemini API JavaScript quickstart](https://ai.google.dev/gemini-api/docs/get-started?lang=node)
 - [Selected model and pricing](https://aistudio.google.com/docs/models/gemini-3.5-flash-lite)
 - [Docker multi-stage builds](https://docs.docker.com/build/building/multi-stage/)
-- The supplied project plan and individual role notes describe the remaining assignment requirements.
+- [React Markdown](https://github.com/remarkjs/react-markdown) and [remark-gfm](https://github.com/remarkjs/remark-gfm) for formatted answers
 
-AI assistance was used to scaffold and implement the Express TypeScript backend, refactor its style using aammisse's Pitchmate team backend as a reference, write automated tests and provider/sample tools, add Docker configuration, integrate Anouar's Judge/frontend, and draft documentation. Anouar's Judge scoring logic and frontend design were preserved during integration. Both teammates should review and understand their code; update this disclosure as implementation progresses.
+AI assistance helped develop the Express API, provider tools, Docker configuration, Judge, frontend, output formatting, integration checks, and documentation.

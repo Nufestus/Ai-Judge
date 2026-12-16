@@ -73,10 +73,6 @@ function finalize(card: Card, first: Side): JudgeResult {
   };
 }
 
-export function readScorecard(raw: string, first: Side): JudgeResult {
-  return finalize(parseCard(raw, first), first);
-}
-
 export async function judge(task: string, rawOutputA: string, rawOutputB: string): Promise<JudgeResult> {
   const first = randomInt(2) === 0 ? "a" : "b";
   const request = JSON.stringify({

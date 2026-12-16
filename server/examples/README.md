@@ -2,8 +2,6 @@
 
 `recursion.json` and `unicode.json` are input files for `POST /api/runs`.
 
-`run.partial.json` is a **handwritten fixture**, not a real Gemini run. Its outputs, ID, timestamps, and durations are invented for frontend development. It preserves the earlier response shape for a run without a Judge. The Judge is now connected in the real app. The fixture contains no Judge scores or winner.
-
 To record a real response, start the API and run these commands from `server/`:
 
 ```sh
